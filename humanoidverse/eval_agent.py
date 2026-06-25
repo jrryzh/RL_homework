@@ -17,7 +17,10 @@ from humanoidverse.utils.config_utils import *  # noqa: E402, F403
 from loguru import logger
 
 import threading
-from pynput import keyboard
+try:
+    from pynput import keyboard
+except ImportError:
+    keyboard = None
 
 def on_press(key, env):
     try:
@@ -146,10 +149,11 @@ def main(override_config: OmegaConf):
     config.env.config.ckpt_dir = str(checkpoint.parent) # commented out for now, might need it back to save motion
     env = instantiate(config.env, device=device)
 
-    # Start a thread to listen for key press
-    key_listener_thread = threading.Thread(target=listen_for_keypress, args=(env,))
-    key_listener_thread.daemon = True
-    key_listener_thread.start()
+    # Start a thread to listen for key press (skip in headless / no-display mode)
+    if keyboard is not None:
+        key_listener_thread = threading.Thread(target=listen_for_keypress, args=(env,))
+        key_listener_thread.daemon = True
+        key_listener_thread.start()
 
     algo: BaseAlgo = instantiate(config.algo, env=env, device=device, log_dir=None)
     algo.setup()

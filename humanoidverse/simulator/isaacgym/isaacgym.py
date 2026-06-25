@@ -44,7 +44,8 @@ class IsaacGym(BaseSimulator):
             self.device = 'cpu'
 
         self.graphics_device_id = self.sim_device_id
-        if self.headless == True:
+        self.headless_record = os.environ.get("HEADLESS_RECORD", "") == "1"
+        if self.headless == True and not self.headless_record:
             self.graphics_device_id = -1
 
         sim = self.gym.create_sim(
