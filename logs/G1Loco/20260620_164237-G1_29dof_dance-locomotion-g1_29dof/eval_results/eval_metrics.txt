@@ -1,0 +1,11 @@
+Checkpoint: logs/G1Loco/20260620_164237-G1_29dof_dance-locomotion-g1_29dof/model_3000.pt
+Simulator: isaacgym
+Num envs: 4, Num steps: 500
+Completed episodes: 0
+Mean reward (all): 24.14
+Mean length (all): 500.0
+Forward displacement: -0.062 m
+Mean forward vel: -0.010 m/s
+Mean base height: 0.723 m
+L shoulder pitch range: 1.189 rad
+R shoulder pitch range: 1.199 rad

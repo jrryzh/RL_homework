@@ -1,0 +1,11 @@
+Checkpoint: logs/G1Loco/20260623_143156-G1_29dof_armswing_v3-locomotion-g1_29dof/model_3000.pt
+Simulator: isaacgym
+Num envs: 4, Num steps: 500
+Completed episodes: 0
+Mean reward (all): 67.05
+Mean length (all): 500.0
+Forward displacement: 4.754 m
+Mean forward vel: 0.471 m/s
+Mean base height: 0.713 m
+L shoulder pitch range: 0.985 rad
+R shoulder pitch range: 0.966 rad
